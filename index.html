@@ -11,7 +11,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0d0d'/%3E%3Ctext x='8' y='43' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='30' letter-spacing='-1.5' fill='%23f4f3ef'%3EAR%3C/text%3E%3Ccircle cx='55' cy='40' r='3.6' fill='%23ef5a2a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Carlito:wght@400;700&family=Noto+Sans+JP:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0d0d0d;
@@ -27,10 +27,10 @@
   --ink:#1d1c19;
   --sk:#f26413;
   --sk-text:#b8480f; /* darker brand orange for small text on cream (5.2:1) */
-  --display:"Syne",system-ui,sans-serif;
-  --body:"Manrope",system-ui,sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,monospace;
-  --serif:"Instrument Serif",Georgia,serif;
+  --display:"Montserrat","Helvetica Neue",Arial,sans-serif;
+  --body:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:Calibri,"Carlito","Helvetica Neue",Arial,sans-serif;
+  --serif:"Montserrat","Helvetica Neue",Arial,sans-serif;
   --max:1240px;
   --gutter:clamp(16px,4vw,40px);
 }
@@ -60,7 +60,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
 .nav.scrolled{background:rgba(13,13,13,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
-.logo{font-family:var(--body);font-weight:800;font-size:30px;line-height:1;letter-spacing:-.04em;color:#f4f3ef;display:inline-flex;align-items:baseline;transition:opacity .2s}
+.logo{font-family:var(--display);font-weight:800;font-size:30px;line-height:1;letter-spacing:-.04em;color:#f4f3ef;display:inline-flex;align-items:baseline;transition:opacity .2s}
 .logo:hover{opacity:.85}
 .logo i{display:inline-block;width:.24em;height:.24em;border-radius:50%;background:#ef5a2a;margin-left:.06em;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
 .logo:hover i{transform:scale(1.35)}
@@ -325,6 +325,83 @@ section{padding:clamp(80px,12vw,150px) 0}
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
+
+/* ---------- UI PROJECTS ---------- */
+.projects{padding-bottom:clamp(80px,10vw,130px)}
+.pj-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.pj-card{grid-column:span 2;display:flex;flex-direction:column;gap:16px;text-align:left;cursor:pointer;color:inherit}
+.pj-card:nth-child(-n+2){grid-column:span 3}
+.pj-thumb{position:relative;overflow:hidden;border-radius:16px;border:1px solid var(--line);aspect-ratio:16/9;background:#161616}
+.pj-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.pj-card:hover .pj-thumb img,.pj-card:focus-visible .pj-thumb img{transform:scale(1.04)}
+.pj-thumb .go{position:absolute;right:14px;bottom:14px;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:var(--text);color:var(--bg);font-size:13px;font-weight:600;opacity:0;transform:translateY(8px);transition:.3s}
+.pj-card:hover .go,.pj-card:focus-visible .go{opacity:1;transform:none}
+.pj-info{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.pj-info .pj-name{display:block;font-family:var(--display);font-weight:700;font-size:clamp(20px,2vw,26px);letter-spacing:-.02em;line-height:1.1}
+.pj-info .pj-desc{display:block;color:var(--muted);font-size:14px;margin-top:6px;max-width:46ch}
+.pj-info .mono{color:var(--muted);font-size:11px;white-space:nowrap;padding-top:6px}
+.pj-dots{display:flex;gap:5px;margin-top:10px}
+.pj-dots i{width:12px;height:12px;border-radius:50%;border:1px solid var(--line-2)}
+
+/* project viewer */
+.pv{position:fixed;inset:0;z-index:150;background:#0b0b0b;overflow-y:auto;overscroll-behavior:contain;display:none}
+.pv.open{display:block;animation:fade .25s}
+.pv-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px var(--gutter);background:rgba(11,11,11,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.pv-bar .mono{color:var(--muted)}
+.pv-bar .ctl{display:flex;gap:8px}
+.pv-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;font-size:18px;transition:background .2s,border-color .2s}
+.pv-btn:hover{background:#222;border-color:var(--text)}
+.pv-body{max-width:1240px;margin:0 auto;padding:clamp(32px,6vw,72px) var(--gutter) 96px}
+.pv-head{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,5vw,64px);align-items:end;margin-bottom:clamp(40px,6vw,72px)}
+.pv-pill{display:inline-block;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;margin-bottom:18px}
+.pv-head h2{font-family:var(--display);font-weight:800;font-size:clamp(48px,8vw,112px);line-height:.9;letter-spacing:-.045em}
+.pv-head .tag{color:var(--muted);font-size:clamp(16px,1.6vw,19px);margin-top:20px;max-width:52ch}
+.pv-meta{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;padding:24px;border:1px solid var(--line);border-radius:16px}
+.pv-meta .mono{display:block;color:var(--muted);font-size:11px;margin-bottom:4px}
+.pv-meta b{font-weight:600;font-size:15px}
+.pv-h3{display:flex;align-items:center;gap:14px;color:var(--muted);margin:clamp(48px,7vw,88px) 0 22px}
+.pv-h3::after{content:"";flex:1;height:1px;background:var(--line)}
+.pv-cover{border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.pv-cover img{width:100%}
+.shot-web{margin-bottom:28px}
+.browser{border-radius:14px;overflow:hidden;border:1px solid var(--line-2);background:#1b1b1b;cursor:zoom-in;display:block;width:100%}
+.browser .chrome-bar{display:flex;gap:6px;padding:11px 14px;background:#1b1b1b;border-bottom:1px solid var(--line)}
+.browser .chrome-bar i{width:10px;height:10px;border-radius:50%;background:#3a3a3a}
+.browser img{width:100%}
+.shot-cap{display:flex;gap:12px;align-items:baseline;margin-top:12px;font-size:14px;color:var(--muted)}
+.shot-cap b{color:var(--text);font-family:var(--display);font-weight:600}
+.shots-mob{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,28px)}
+.phone{display:block;width:100%;border-radius:clamp(22px,3vw,36px);overflow:hidden;border:6px solid #262626;box-shadow:0 30px 60px -30px rgba(0,0,0,.8);cursor:zoom-in;background:#fff}
+.phone img{width:100%}
+.shots-mob .shot-cap{flex-direction:column;gap:2px;text-align:center;align-items:center}
+.pv-style{display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:clamp(24px,4vw,56px);align-items:start}
+.pv-style .sg{max-width:420px;border-radius:14px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in;display:block;width:100%}
+.swatch-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.swatch-row div{border-radius:12px;aspect-ratio:1/1;display:flex;align-items:flex-end;padding:10px;border:1px solid var(--line);font-family:var(--mono);font-size:11px}
+.pv-type{margin-top:22px;padding:20px;border:1px solid var(--line);border-radius:14px}
+.pv-type .mono{color:var(--muted);font-size:11px}
+.pv-type b{display:block;font-size:28px;font-weight:700;margin-top:6px;letter-spacing:-.02em}
+.pv-type p{color:var(--muted);font-size:14px;margin-top:6px}
+.pv-next{margin-top:clamp(56px,8vw,96px);display:flex;align-items:center;justify-content:space-between;gap:20px;padding:28px;border:1px solid var(--line);border-radius:18px;width:100%;text-align:left;transition:border-color .2s,background .2s}
+.pv-next:hover{border-color:var(--text);background:#141414}
+.pv-next .mono{color:var(--muted);font-size:11px}
+.pv-next b{display:block;font-family:var(--display);font-size:clamp(26px,3.4vw,40px);letter-spacing:-.03em;margin-top:6px}
+.pv-next .arrow{font-size:28px}
+@media (max-width:960px){
+  .pj-grid{grid-template-columns:1fr 1fr}
+  .pj-card,.pj-card:nth-child(-n+2){grid-column:span 1}
+  .pj-card:first-child{grid-column:span 2}
+  .pv-head,.pv-style{grid-template-columns:1fr}
+  .shots-mob{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:600px){
+  .pj-grid{grid-template-columns:1fr}
+  .pj-card,.pj-card:first-child,.pj-card:nth-child(-n+2){grid-column:auto}
+  .pj-info .mono{display:none}
+  .pv-meta{grid-template-columns:1fr}
+  .swatch-row{grid-template-columns:repeat(4,1fr)}
+}
+
 /* ---------- LIGHTBOX ---------- */
 .lb{position:fixed;inset:0;z-index:200;background:rgba(8,8,8,.94);display:none;align-items:center;justify-content:center;padding:64px 16px}
 .lb.open{display:flex;animation:fade .25s}
@@ -395,6 +472,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <a href="#top" class="logo" aria-label="Athar Raza — home">AR<i aria-hidden="true"></i></a>
     <nav aria-label="Primary">
       <ul id="menu">
+        <li><a href="#projects">Projects</a></li>
         <li><a href="#stylekart">App design</a></li>
         <li><a href="#nimbu">Web design</a></li>
         <li><a href="#social">Social</a></li>
@@ -416,7 +494,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <h1 class="chrome">UI/UX<br>designer<em>.</em></h1>
       <p class="lede">I'm <strong>Athar Raza</strong> — I design mobile apps and websites that are <strong>clear, easy to use and memorable</strong>, backed by a graphic designer's eye for brand, type and detail.</p>
       <div class="cta-row">
-        <a href="#stylekart" class="btn btn-solid">View case studies
+        <a href="#projects" class="btn btn-solid">View projects
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
         <a href="mailto:atharraza098@gmail.com" class="btn btn-line">atharraza098@gmail.com</a>
       </div>
@@ -440,12 +518,46 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </div>
 
+
+<!-- ========== UI PROJECTS ========== -->
+<section id="projects" class="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="mono sec-num">01 — UI/UX projects</span>
+      <h2 class="left chrome">Five products,<br>designed end to end.</h2>
+      <p>Dashboards, mobile apps and booking platforms, each taken from wireframes to final UI and a style guide in Figma. Open a project to see its screens.</p>
+    </div>
+    <div class="pj-grid">
+      <button class="pj-card reveal" data-project="pulse" aria-haspopup="dialog">
+        <span class="pj-thumb"><img src="assets/img/ui/pulse-cover.jpg" alt="Pulse project cover" loading="lazy" width="1600" height="900"><span class="go">View project →</span></span>
+        <span class="pj-info"><span><span class="pj-name">Pulse</span><span class="pj-desc">An analytics dashboard that helps product teams track revenue, funnels and retention in one place.</span><span class="pj-dots" aria-hidden="true"><i style="background:#5B4CF0"></i><i style="background:#0F1222"></i><i style="background:#12B76A"></i><i style="background:#22C3EE"></i></span></span><span class="mono">SaaS · Web app</span></span>
+      </button>
+      <button class="pj-card reveal" data-project="paylo" aria-haspopup="dialog">
+        <span class="pj-thumb"><img src="assets/img/ui/paylo-cover.jpg" alt="Paylo project cover" loading="lazy" width="1600" height="900"><span class="go">View project →</span></span>
+        <span class="pj-info"><span><span class="pj-name">Paylo</span><span class="pj-desc">A mobile banking app that makes sending money, paying bills and understanding spending feel quick and calm.</span><span class="pj-dots" aria-hidden="true"><i style="background:#0E7C5A"></i><i style="background:#0B1F17"></i><i style="background:#C8F169"></i><i style="background:#5FD3A6"></i></span></span><span class="mono">Fintech · iOS app</span></span>
+      </button>
+      <button class="pj-card reveal" data-project="carenow" aria-haspopup="dialog">
+        <span class="pj-thumb"><img src="assets/img/ui/carenow-cover.jpg" alt="CareNow project cover" loading="lazy" width="1600" height="900"><span class="go">View project →</span></span>
+        <span class="pj-info"><span><span class="pj-name">CareNow</span><span class="pj-desc">Find the right doctor and book an appointment in under a minute.</span><span class="pj-dots" aria-hidden="true"><i style="background:#2563EB"></i><i style="background:#0B1B33"></i><i style="background:#60A5FA"></i><i style="background:#F59E0B"></i></span></span><span class="mono">Healthcare · iOS app</span></span>
+      </button>
+      <button class="pj-card reveal" data-project="wayfare" aria-haspopup="dialog">
+        <span class="pj-thumb"><img src="assets/img/ui/wayfare-cover.jpg" alt="Wayfare project cover" loading="lazy" width="1600" height="900"><span class="go">View project →</span></span>
+        <span class="pj-info"><span><span class="pj-name">Wayfare</span><span class="pj-desc">Travel booking where prices include everything, filters are easy to use and checkout fits on one page.</span><span class="pj-dots" aria-hidden="true"><i style="background:#0F5C63"></i><i style="background:#14201F"></i><i style="background:#FF7A59"></i><i style="background:#F5B83D"></i></span></span><span class="mono">Travel · Web platform</span></span>
+      </button>
+      <button class="pj-card reveal" data-project="taskly" aria-haspopup="dialog">
+        <span class="pj-thumb"><img src="assets/img/ui/taskly-cover.jpg" alt="Taskly project cover" loading="lazy" width="1600" height="900"><span class="go">View project →</span></span>
+        <span class="pj-info"><span><span class="pj-name">Taskly</span><span class="pj-desc">Project management for small teams: plan work on a board, track subtasks and keep feedback next to the task.</span><span class="pj-dots" aria-hidden="true"><i style="background:#C2410C"></i><i style="background:#1C1917"></i><i style="background:#1D4ED8"></i><i style="background:#FFEDD5"></i></span></span><span class="mono">Productivity · Web app</span></span>
+      </button>
+    </div>
+  </div>
+</section>
+
 <!-- ========== STYLEKART CASE STUDY ========== -->
 <section id="stylekart" class="sk">
   <div class="wrap">
     <div class="sk-top">
       <div class="reveal">
-        <span class="mono sec-num">01 — UI/UX case study · Mobile app</span><br><br>
+        <span class="mono sec-num">02 — UI/UX case study · Mobile app</span><br><br>
         <span class="sk-badge"><b>S</b>StyleKart</span>
         <h2>Your style,<br><em>starts here.</em></h2>
         <p class="muted" style="max-width:480px;font-size:18px">The first few screens of a fashion shopping app. I designed what people see before they start shopping: the intro, onboarding, sign up and log in.</p>
@@ -526,7 +638,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="wrap">
     <div class="nm-top">
       <div class="reveal">
-        <span class="mono sec-num">02 — UI/UX case study · Website</span><br><br>
+        <span class="mono sec-num">03 — UI/UX case study · Website</span><br><br>
         <span class="nm-badge"><b>N</b>Nimbu Mirchi</span>
         <h2>Street food,<br><em>sat at a table.</em></h2>
       </div>
@@ -626,7 +738,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section id="social">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="mono sec-num">03 — Social media</span>
+      <span class="mono sec-num">04 — Social media</span>
       <h2 class="left chrome">Scroll-stopping<br>creatives.</h2>
       <p>Marketing creatives, awareness posts and digital campaigns for hardware and manufacturing brands — on-brand, while experimenting with creative manipulation to bring fresh perspectives.</p>
     </div>
@@ -645,7 +757,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section id="print" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="mono sec-num">04 — Print design</span>
+      <span class="mono sec-num">05 — Print design</span>
       <h2 class="left chrome">Made to be<br>held.</h2>
       <p>Corporate brochures, product catalogues and price books — premium print-ready layouts that communicate products, services and brand identity.</p>
     </div>
@@ -661,7 +773,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section id="about" class="about">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="mono sec-num">05 — About</span>
+      <span class="mono sec-num">06 — About</span>
       <h2 class="left chrome">Hi, I'm Athar.</h2>
     </div>
     <div class="about-grid">
@@ -761,7 +873,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section id="contact" class="contact">
   <div class="sun-bg" aria-hidden="true"></div>
   <div class="wrap">
-    <span class="mono sec-num reveal">06 — Contact</span>
+    <span class="mono sec-num reveal">07 — Contact</span>
     <h2 class="chrome reveal">Let's make it<br><em>memorable.</em></h2>
     <p class="reveal">Have an app, website or product in mind? I'd love to hear about it.</p>
     <a href="mailto:atharraza098@gmail.com" class="mail-big reveal">atharraza098@gmail.com</a>
@@ -781,6 +893,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <span class="mono" style="font-size:11px">アタハル・ラザ — Thank you</span>
   </div>
 </footer>
+
+<!-- ========== PROJECT VIEWER ========== -->
+<div class="pv" id="pv" role="dialog" aria-modal="true" aria-labelledby="pvTitle">
+  <div class="pv-bar">
+    <span class="mono" id="pvCount"></span>
+    <div class="ctl">
+      <button class="pv-btn" id="pvPrev" aria-label="Previous project">←</button>
+      <button class="pv-btn" id="pvNext" aria-label="Next project">→</button>
+      <button class="pv-btn" id="pvClose" aria-label="Close project">✕</button>
+    </div>
+  </div>
+  <div class="pv-body" id="pvBody"></div>
+</div>
 
 <!-- ========== LIGHTBOX ========== -->
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
@@ -818,7 +943,7 @@ const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lb
 let list=[],idx=0,lastFocus=null;
 function show(i){idx=(i+list.length)%list.length;lbImg.src=list[idx].src;lbImg.alt=list[idx].alt;lbCount.textContent=`${idx+1} / ${list.length}`}
 function open(items,i){list=items;lastFocus=document.activeElement;show(i);lb.classList.add('open');document.body.style.overflow='hidden';document.getElementById('lbClose').focus()}
-function close(){lb.classList.remove('open');document.body.style.overflow='';lastFocus&&lastFocus.focus()}
+function close(){lb.classList.remove('open');if(!pv.classList.contains('open'))document.body.style.overflow='';lastFocus&&lastFocus.focus()}
 document.querySelectorAll('[data-gallery]').forEach(el=>{
   el.addEventListener('click',()=>{
     const g=[...document.querySelectorAll(`[data-gallery="${el.dataset.gallery}"]`)];
@@ -829,11 +954,78 @@ document.getElementById('openDeck').addEventListener('click',()=>{
   const titles=['Cover','The challenge','Design principles','First-time journey','Onboarding','Account access','Visual language & next steps'];
   open(titles.map((t,i)=>({src:`assets/img/stylekart-${i+1}.jpg`,alt:`StyleKart case study — ${t}`})),0);
 });
+
+/* ---- UI projects (exported from Figma) ---- */
+const PROJECTS=[
+ {k:'pulse',name:'Pulse',cat:'Case study · SaaS · Web app',tag:'An analytics dashboard that helps product teams track revenue, funnels and retention in one place, and spot problems before they grow.',platform:'Desktop web · 1440',type:'web',font:'Plus Jakarta Sans',
+  colors:[['Primary','#5B4CF0'],['Ink','#0F1222'],['Muted','#6B7084'],['Background','#F6F7FB'],['Success','#12B76A'],['Warning','#F79009'],['Danger','#F04438'],['Cyan','#22C3EE']],
+  screens:['Overview dashboard','Funnel & retention report','Customers list']},
+ {k:'paylo',name:'Paylo',cat:'Case study · Fintech · Mobile app',tag:'A mobile banking app that makes sending money, paying bills and understanding your spending feel quick and calm.',platform:'iOS · 390 × 844',type:'mobile',font:'Manrope',
+  colors:[['Primary','#0E7C5A'],['Ink','#0B1F17'],['Muted','#62716A'],['Background','#F4F6F5'],['Lime','#C8F169'],['Mint','#5FD3A6'],['Amber','#F5B83D'],['Danger','#C4320A']],
+  screens:['Home','Send money','Transfer successful','Spending insights']},
+ {k:'carenow',name:'CareNow',cat:'Case study · Healthcare · Mobile app',tag:'A healthcare app that helps patients find the right doctor and book an appointment in under a minute.',platform:'iOS · 390 × 844',type:'mobile',font:'DM Sans',
+  colors:[['Primary','#2563EB'],['Ink','#0B1B33'],['Muted','#5E6B80'],['Background','#F5F8FC'],['Sky','#60A5FA'],['Success','#067647'],['Amber','#F59E0B'],['Danger','#C01048']],
+  screens:['Home','Doctor profile','Choose date & time','Booking confirmed']},
+ {k:'wayfare',name:'Wayfare',cat:'Case study · Travel · Web platform',tag:'A travel booking website where prices include everything, filters are easy to use, and checkout fits on one page.',platform:'Desktop web · 1440',type:'web',font:'Outfit',
+  colors:[['Primary','#0F5C63'],['Ink','#14201F'],['Muted','#5F6B6A'],['Background','#F7F7F5'],['Coral','#FF7A59'],['Sand','#F5B83D'],['Sky','#5B8DEF'],['Success','#067647']],
+  screens:['Home & search','Search results & filters','Guest details & payment']},
+ {k:'taskly',name:'Taskly',cat:'Case study · Productivity · Web app',tag:'A project management web app for small teams: plan work on a board, track subtasks, and keep feedback next to the task.',platform:'Desktop web · 1440',type:'web',font:'Figtree',
+  colors:[['Primary','#C2410C'],['Ink','#1C1917'],['Muted','#6B6560'],['Background','#FAFAF9'],['Blue','#1D4ED8'],['Success','#067647'],['Violet','#7C3AED'],['Peach','#FFEDD5']],
+  screens:['Project board','Task detail','My tasks (list view)']}
+];
+const pv=document.getElementById('pv'),pvBody=document.getElementById('pvBody');
+let pvIdx=0,pvReturn=null;
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const lightText=h=>{const n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return (r*299+g*587+b*114)/1000>150?'#111':'#fff'};
+function renderProject(i){
+  const p=PROJECTS[i],nx=PROJECTS[(i+1)%PROJECTS.length];
+  const shot=(s,n)=>`assets/img/ui/${p.k}-${n}.jpg`;
+  const screens=p.type==='web'
+    ? p.screens.map((s,n)=>`<figure class="shot-web"><button class="browser" data-shot="${n}"><span class="chrome-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="${shot(s,n+1)}" alt="${esc(p.name)} — ${esc(s)} screen" loading="lazy" width="1440" height="1024"></button><figcaption class="shot-cap"><span class="mono">0${n+1}</span><b>${esc(s)}</b></figcaption></figure>`).join('')
+    : `<div class="shots-mob">${p.screens.map((s,n)=>`<figure><button class="phone" data-shot="${n}"><img src="${shot(s,n+1)}" alt="${esc(p.name)} — ${esc(s)} screen" loading="lazy" width="390" height="844"></button><figcaption class="shot-cap"><span class="mono">0${n+1}</span><b>${esc(s)}</b></figcaption></figure>`).join('')}</div>`;
+  pvBody.innerHTML=`
+    <div class="pv-head">
+      <div><span class="pv-pill" style="background:${p.colors[0][1]};color:${lightText(p.colors[0][1])}">${esc(p.cat)}</span>
+        <h2 id="pvTitle">${esc(p.name)}</h2><p class="tag">${esc(p.tag)}</p></div>
+      <div class="pv-meta">
+        <div><span class="mono">Role</span><b>UI/UX Designer</b></div>
+        <div><span class="mono">Platform</span><b>${esc(p.platform)}</b></div>
+        <div><span class="mono">Tools</span><b>Figma</b></div>
+        <div><span class="mono">Deliverables</span><b>Wireframes · UI · Style guide</b></div>
+      </div>
+    </div>
+    <div class="pv-cover"><img src="assets/img/ui/${p.k}-cover.jpg" alt="${esc(p.name)} cover" width="1600" height="900"></div>
+    <div class="pv-h3 mono">Final UI · ${p.screens.length} screens</div>
+    ${screens}
+    <div class="pv-h3 mono">Style guide</div>
+    <div class="pv-style">
+      <button class="sg" data-shot="style"><img src="assets/img/ui/${p.k}-style.jpg" alt="${esc(p.name)} style guide: logo, colours, type and buttons" loading="lazy"></button>
+      <div>
+        <div class="swatch-row">${p.colors.map(([n,c])=>`<div style="background:${c};color:${lightText(c)}" title="${n}">${n}<br>${c}</div>`).join('')}</div>
+        <div class="pv-type"><span class="mono">Typeface</span><b style="font-family:'${p.font}',var(--display)">${esc(p.font)}</b><p>Display 40 Bold · Heading 24 Semi Bold · Body 16 Regular · Caption 12 Medium</p></div>
+      </div>
+    </div>
+    <button class="pv-next" id="pvNextBig"><span><span class="mono">Next project</span><b>${esc(nx.name)}</b></span><span class="arrow">→</span></button>`;
+  document.getElementById('pvCount').textContent=`${String(i+1).padStart(2,'0')} / ${String(PROJECTS.length).padStart(2,'0')} · ${p.name}`;
+  const gallery=[...p.screens.map((s,n)=>({src:shot(s,n+1),alt:`${p.name} — ${s}`})),{src:`assets/img/ui/${p.k}-style.jpg`,alt:`${p.name} — style guide`}];
+  pvBody.querySelectorAll('[data-shot]').forEach(b=>b.addEventListener('click',()=>open(gallery,b.dataset.shot==='style'?gallery.length-1:+b.dataset.shot)));
+  document.getElementById('pvNextBig').onclick=()=>gotoProject(pvIdx+1);
+  pv.scrollTop=0;
+}
+function gotoProject(i){pvIdx=(i+PROJECTS.length)%PROJECTS.length;renderProject(pvIdx)}
+function openProject(k,from){pvReturn=from;gotoProject(PROJECTS.findIndex(p=>p.k===k));pv.classList.add('open');document.body.style.overflow='hidden';document.getElementById('pvClose').focus()}
+function closeProject(){pv.classList.remove('open');document.body.style.overflow='';pvReturn&&pvReturn.focus()}
+document.querySelectorAll('[data-project]').forEach(c=>c.addEventListener('click',()=>openProject(c.dataset.project,c)));
+document.getElementById('pvClose').onclick=closeProject;
+document.getElementById('pvPrev').onclick=()=>gotoProject(pvIdx-1);
+document.getElementById('pvNext').onclick=()=>gotoProject(pvIdx+1);
+addEventListener('keydown',e=>{if(e.defaultPrevented||!pv.classList.contains('open')||lb.classList.contains('open'))return;if(e.key==='Escape')closeProject()});
+
 document.getElementById('lbClose').onclick=close;
 document.getElementById('lbPrev').onclick=()=>show(idx-1);
 document.getElementById('lbNext').onclick=()=>show(idx+1);
 lb.addEventListener('click',e=>{if(e.target===lb)close()});
-addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1)});
+addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape'){close();e.preventDefault()}if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1)});
 </script>
 </body>
 </html>
